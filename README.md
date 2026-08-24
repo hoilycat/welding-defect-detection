@@ -15,6 +15,24 @@
 
 ---
 
+## 🎬 실행 화면
+
+아래 GIF는 RT와 VT의 대표 결함 여섯 종류를 2.5초 간격으로 보여줍니다. 각 장면에서 검출 박스와 신뢰도, CLAHE·Black-hat·Gradient·Emboss 전처리 근거가 어떻게 달라지는지 비교할 수 있습니다.
+
+![WeldVision RT·VT 결함 검출 흐름](docs/media/weldvision-defect-overview.gif)
+
+| RT · Slag Inclusion | RT · Lack of Fusion |
+|---|---|
+| ![RT 슬래그 혼입](docs/media/01-rt-slag-inclusion.png) | ![RT 융합 불량](docs/media/02-rt-lack-of-fusion.png) |
+| RT · Crack | RT · Porosity |
+| ![RT 균열](docs/media/03-rt-crack.png) | ![RT 기공](docs/media/04-rt-porosity.png) |
+| VT · Incomplete Penetration | VT · Undercut |
+| ![VT 용입 불량](docs/media/05-vt-incomplete-penetration.png) | ![VT 언더컷](docs/media/06-vt-undercut.png) |
+
+화면은 `검사 방식 선택 → 이미지 입력 → 결함 검출 → 전처리 근거 비교 → 위험도와 권장 조치 확인` 순서로 읽습니다. GIF는 전체 결함 구성을 빠르게 확인하는 용도이며, 각 정지 화면에서는 작은 박스와 수치를 확대해 볼 수 있습니다.
+
+---
+
 ## 📚 문서
 
 - [최종 프로젝트 보고서](docs/final-project-report.md): 목표, 구성, RT·VT 학습 결과, 검증 사례, 한계
@@ -185,15 +203,14 @@ flowchart LR
 
 ---
 
-## 🚀 배포 계획 — HuggingFace Spaces + Gradio
+## ☁️ 배포 상태와 검토 중인 선택지
 
-> **목표:** C++ 결과 + YOLOv8 결과를 나란히 보여주는 웹 데모  
-> **상태:** 로컬 Gradio 앱은 구현되어 있지만 HuggingFace Spaces 배포 설정과 C++ 결과 연동은 아직 구현되지 않았습니다.
+> **현재 Hugging Face Spaces를 사용하지 않습니다.**<br>
+> 구현된 범위는 로컬 Gradio 앱이며, Spaces 설정 파일과 공개 배포는 저장소에 없습니다.
 
-### 왜 HuggingFace Spaces인가?
+### 이후 검토할 수 있는 배포 방식
 
-HuggingFace Spaces는 Gradio 앱 호스팅과 GPU 옵션을 제공합니다.  
-이후 C++ 결과 시각화를 Python과 연결하기 위해 C++ → JSON → Gradio 파이프라인을 구성할 예정입니다.
+Hugging Face Spaces는 Gradio 앱을 공개할 때 검토할 수 있는 선택지입니다. 아래 구조는 구현 결과가 아니라 C++ 분석 결과와 Python 추론 결과를 한 화면에 연결할 경우의 설계안입니다.
 
 ### 아키텍처 구상
 
@@ -288,7 +305,7 @@ with gr.Blocks(title="WeldVision", theme=gr.themes.Soft()) as demo:
 |------|------|
 | 1단계 | C++17, OpenCV, CMake, vcpkg, nlohmann_json |
 | 2단계 프로토타입 | Python, OpenCV, Gradio, pandas, YOLOv8 (Ultralytics) |
-| 배포 계획 | Gradio, HuggingFace Spaces, C++→JSON 브리지 |
+| 배포 상태 | 로컬 Gradio 실행 완료 · Hugging Face Spaces 미사용 |
 
 ## 📁 프로젝트 구조
 
@@ -308,41 +325,6 @@ welding-defect-detection/
 ├── docs/
 │   ├── final-project-report.md # 최종 프로젝트 보고서
 │   └── demo-guide.md     # 시연 사용 가이드
-├── config.json           # 로컬 경로 설정 (현재 저장소에 포함됨)
-├── config.json.example   # 경로 설정 예시
-├── CMakeLists.txt        # 빌드 설정
-├── CMakeLists_win.txt    # 이전 Windows용 CMake 설정
-├── run.bat               # Windows 실행 배치파일
-└── README.md
-```
-
-## ⚙️ 빌드 및 실행
-
-### Stage 1 — C++ OpenCV + SVM
-
-**1. 의존성 준비**
-
-- 공통: CMake 3.15+, C++17 컴파일러, OpenCV, nlohmann-json
-- Windows: Visual Studio와 vcpkg 사용 권장
-- macOS: Homebrew를 사용한다면 `brew install cmake opencv nlohmann-json`
-
-**2. config.json 생성**
-```bash
-cp config.json.example config.json
-# config.json 열어서 본인 경로로 수정
-```
-
-> 참고: 현재 저장소에는 `config.json`도 함께 포함되어 있습니다. 다른 환경에서 실행하려면 `data_dir`, `label_dir`를 본인 데이터셋 경로로 수정해야 합니다.
-
-**3-A. CMake 빌드 (macOS)**
-```bash
-cmake -S . -B build \
-  -DOpenCV_DIR="$(brew --prefix opencv)/lib/cmake/opencv4"
-cmake --build build -j
-```
-
-**4-A. 실행 (macOS)**
-```bash
 ├── config.json           # 로컬 경로 설정 (현재 저장소에 포함됨)
 ├── config.json.example   # 경로 설정 예시
 ├── CMakeLists.txt        # 빌드 설정
