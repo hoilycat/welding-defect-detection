@@ -4,7 +4,7 @@
 ### RT·VT 용접 결함 검출 및 해석 프로토타입
 
 ![Now](https://img.shields.io/badge/현재-RT%20%2B%20VT%20YOLOv8%20Demo-red?style=for-the-badge)
-![VT mAP50](https://img.shields.io/badge/VT%20best%20mAP50-0.847-orange?style=for-the-badge)
+![VT mAP50](https://img.shields.io/badge/VT%20mAP50-0.838-orange?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Local%20Prototype%20Complete-yellow?style=for-the-badge)
 
 > C++ 고전비전으로 결함의 물리적 특성을 직접 이해하는 것부터 시작해,
@@ -194,7 +194,7 @@ flowchart LR
 - 2026-07-21: Mac MPS에서 6클래스 10 epoch 파일럿 학습 완료 (mAP50 0.358)
 - 2026-07-24: RTX 4070에서 RT 4클래스 균형 모델을 추가 학습하고 Gradio에 연결 (mAP50 0.413)
 - 2026-07-22: RGB/BGR 입력 오류, 겹친 클래스 제거, 저신뢰도 후보 표시 문제 수정
-- 2026-07-25: VT 4클래스 균형 모델 30 epoch 학습 및 RT/VT 선택 기능 연결 (mAP50 0.847)
+- 2026-07-25: VT 4클래스 균형 모델 30 epoch 학습 및 RT/VT 선택 기능 연결 (best.pt mAP50 0.838, 학습 중 최고 0.847)
 - 남은 개선: 독립 현장 이미지 평가 → 실패 사례 확대 → RT·언더컷 성능 개선
 
 </details>
